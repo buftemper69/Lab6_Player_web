@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600;800&display=swap');
+
+:root{
+  --bg:#131519;
+  --panel:#1a1d24;
+  --line:#2a2f3c;
+  --text:#eef0f5;
+  --muted:#98a0b3;
+  --accent:#ffb04d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  background-image:
+    radial-gradient(900px 480px at 90% -10%, rgba(255,122,77,.09), transparent 60%),
+    radial-gradient(700px 480px at -8% 110%, rgba(93,214,200,.08), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.018) 47px 48px);
+}
+
+/* ── каркас: слева сцена, справа сайдбар ── */
+main{
+  max-width:1180px;
+  margin:0 auto;
+  padding:44px 28px;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 360px;
+  gap:26px;
+  align-content:center;
+}
+
+/* ── левая панель ── */
+.stage{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#1b1f28,#171a21);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+}
+.stage::before{ /* мягкое свечение сверху */
+  content:'';
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 300px at 20% 0%,
+    color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+}
+
+/* пустое состояние */
+.stage-empty{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  text-align:center;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.ghost{
+  width:150px;height:150px;
+  border-radius:50%;
+  border:2px dashed #3a4152;
+  display:grid;place-items:center;
+  color:#4a5164;
+  transition:border-color .3s, color .3s;
+}
+.stage-empty:hover .ghost{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.stage-empty h3{
+  font-family:'Unbounded';
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:.02em;
+}
+.stage-empty p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  max-width:300px;
+}
+
+/* ── правая панель ── */
+aside{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  max-height:86vh;
+}
+
+#side-head{
+  padding:22px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+/* поиск */
+div#search, .search{
+  position:relative;
+}
+div#search svg, .search svg{
+  position:absolute;
+  left:12px;top:50%;
+  transform:translateY(-50%);
+  color:#5a6172;
+  pointer-events:none;
+  transition:color .2s;
+}
+div#search:focus-within svg, .search:focus-within svg{
+  color:var(--accent);
+}
+input#search, .search input{
+  width:100%;
+  background:#14171d;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:10px;
+  padding:11px 12px 11px 36px;
+  font-family:inherit;
+  font-size:13.5px;
+  transition:border-color .2s, box-shadow .2s;
+}
+input#search::placeholder, .search input::placeholder{
+  color:#5a6172;
+}
+input#search:focus, .search input:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* сюда позже встанет список треков */
+.list{
+  list-style:none;
+  overflow-y:auto;
+  flex:1;
+  padding:10px;
+}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:#2c3242;border-radius:99px}
+
+.audio{display:none}
+
+/* ── мобильные ── */
+@media(max-width:900px){
+  main{
+    grid-template-columns:1fr;
+    padding:24px 16px;
+    align-content:start;
+  }
+  aside{max-height:420px}
+  .stage{padding:28px 22px;min-height:380px}
+}
+
